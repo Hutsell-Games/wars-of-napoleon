@@ -2,7 +2,7 @@
 
 > **Moved from QB64Rust on 2026-11-06.** This study was `study\45-wars-of-napoleon-strategic-source.md` in QB64Rust
 > (`davidshq/QB64Rust`), whose history holds its earlier versions. Paths such as `DECISIONS.md`,
-> `PORTING-PDS.md`, `SOMEDAY.md`, `DIVERGENCES-QB45.md`, `CLAUDE.md`, `verification\...` and
+> `PORTING-PDS.md`, `SOMEDAY.md`, `DIVERGENCES-QB45.md`, `AGENTS.md`, `verification\...` and
 > `tools\qb45\...` are QB64Rust's. `tools\recover\` is this repo's. Any other `tools\` path is in the
 > scratch folder `..\won-hutsellgames\`, named before section 1.
 > The decisions it led to were rows of QB64Rust's `DECISIONS.md`. They are copied in the
@@ -19,7 +19,7 @@
 
 Written 2026-11-06, for the user's review. Section 6 holds six decisions, each with the panel's view. The user
 asked the panel to decide them the same day. Section 7 records what it decided, which changes D2, D4 and D5
-(`DECISIONS.md` 2026-11-06). The study stays open until the source is recovered (`CLAUDE.md` working rule 7).
+(`DECISIONS.md` 2026-11-06). The study stays open until the source is recovered (`AGENTS.md` working rule 7).
 
 The game is W.R. Hutsell's *Wars of Napoleon* (`Hutsell-Games/wars-of-napoleon`), cloned beside this repo as
 `..\wars-of-napoleon`. It has two programs:
@@ -204,7 +204,7 @@ Playing does not reveal formulas; the code does. Playing `WON.EXE` serves three 
   D5).
 - **Hidden runs.** DOSBox runs with SDL's dummy video driver, as `qb45.py` does, so no window shows. Step 2 first
   checks that screenshots are still captured that way. Inside DOSBox, the programs the game runs (`NAPOLEON.EXE`,
-  `VIC.EXE`, `copy`) are DOS programs, so they open no Windows console (`CLAUDE.md` working rule 6).
+  `VIC.EXE`, `copy`) are DOS programs, so they open no Windows console (`AGENTS.md` working rule 6).
 - **A fresh folder for each run,** copied from the zip's files, so that one run's saves never reach the next.
 - **The same random numbers each time.** The game seeds them with `RANDOMIZE TIMER`, so two runs differ. Step 2
   makes `WONSEED.EXE`: the unpacked `WON.EXE` with the one call to the seeding routine changed to pass a fixed
@@ -267,7 +267,7 @@ work.
    screens and files must equal the recordings. The build is not packed with LZEXE: the comparison is with the
    unpacked program.
 7. **The port to QB64Rust** is a separate plan, in the form of `study\44` and `docs\PORTING-PDS.md`. It covers
-   both programs, the battle files between them, and `SHELL`, which needs the care of `CLAUDE.md` working rule 6.
+   both programs, the battle files between them, and `SHELL`, which needs the care of `AGENTS.md` working rule 6.
 
 **Effort, in Claude's time.** Steps 1 and 2: about one session each. Step 3: part of a session. Steps 4 and 5 are
 the bulk: each paired procedure takes a few compile rounds, and each new one more. Roughly half the code is new
@@ -385,7 +385,7 @@ the link check of step 1 gives the segment layout.
 
 **D3, where the work lives: kept.** A branch `won-source` of `wars-of-napoleon`, made from `main`. The tools go
 under `tools\recover\`, the recordings under `tests\data\`, the procedure table in `docs\recovery.md`. Claude
-creates the branch and the files; the user stages and commits them (`CLAUDE.md` human rule 1).
+creates the branch and the files; the user stages and commits them (`AGENTS.md` human rule 1).
 
 **D4, the damaged files: changed.** `main` stays untouched. Its `README.md` says that branch "should not be
 edited". That is the user's own rule, and the panel did not take it on itself to set the rule aside. The seven good

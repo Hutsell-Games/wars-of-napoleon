@@ -1,7 +1,7 @@
 # Porting Wars of Napoleon to QB64Rust: the plan
 
 > Paths such as `DECISIONS.md`, `PORTING-PDS.md`, `SOMEDAY.md`, `DIVERGENCES-QB45.md`, `DIVERGENCES-QB64PE.md`,
-> `CLAUDE.md`, `verification\...` and `tools\qb45\...` are QB64Rust's (`davidshq/QB64Rust`, cloned beside this
+> `AGENTS.md`, `verification\...` and `tools\qb45\...` are QB64Rust's (`davidshq/QB64Rust`, cloned beside this
 > repo as `..\QB64Rust`). `tools\play\` and `tools\recover\` are this repo's. A bare `study\44` is Civil War
 > Battleset's `docs\port-study.md`, `study\45` this repo's `docs\won-source-study.md`, and `study\46` Civil War
 > Strategy's `docs\port-study.md`.
@@ -72,7 +72,7 @@ Six `SHELL` lines, all in the strategic game. The tactical source has none: the 
 | `WON.BAS` 831 | `napoleon.exe`, the battle | Tactical is on and the odds are within 3:1 | The port's own `napoleon.exe`, by the game's plain `SHELL` (D5). Under a script, with the child's own keys and state files (section 5) |
 | `WON2.BAS` 696 | `vic.exe`, the victory picture | A new high score, and `VIC.EXE` exists | Nothing: `VIC.EXE` leaves the folder (D6) |
 
-So under a script only `napoleon.exe` is started. `CLAUDE.md` working rule 6 allows a port's scripts on the
+So under a script only `napoleon.exe` is started. `AGENTS.md` working rule 6 allows a port's scripts on the
 host when no `SHELL` under them can show a window, after one script that reaches the `SHELL` has been checked
 on the host. Step 3 measured that libqb starts `napoleon.exe` directly, with no console, and that the child
 runs on the parent's hidden desktop. Step 6 runs the check with the game itself. `tests\play.py` copies no `.EXE` into a run's
@@ -369,7 +369,7 @@ in the 8th digit.
 - (b) Change such lines so that QB64 also computes in DOUBLE (`.01#`).
 
 *Panel:* the compiler engineer wants (a), and the measurement before anything else: it is a typing rule of the
-old compiler, not something of the machine, so `CLAUDE.md` working rule 8 does not cover it. Whether QB64Rust
+old compiler, not something of the machine, so `AGENTS.md` working rule 8 does not cover it. Whether QB64Rust
 should follow PDS here is a QB64Rust question, put to the user there with its own panel. The pragmatic engineer
 notes that a port is not a fix. If step 2 finds a line where the difference changes what the game does (a
 saved game, a casualty count), that line is put to the user on its own. **Recommended: (a).**
@@ -429,7 +429,7 @@ names. `SETUP.INI`, `NAP1.EGA` and `NAP2.EGA` are opened by no source; at most b
   counted in step 2.
 - (c) Change QB64Rust to keep the exact product before the store, as the x87 did.
 
-*Panel:* the compiler engineer rules out (c): `CLAUDE.md` working rule 8 says not to follow the x87, and
+*Panel:* the compiler engineer rules out (c): `AGENTS.md` working rule 8 says not to follow the x87, and
 QB64Rust follows QB64pe. The pragmatic engineer wants (a) first, and to count in step 7 how many of the 15
 sessions meet it. A port is not a fix, and the count may be zero. The QB64 user leans to (b): a player's battles
 then come out as in DOS. The test engineer notes that (b) touches many lines that the bridge must also show to be
@@ -457,7 +457,7 @@ way.
 
 *Panel:* the pragmatic engineer wants (a): about 15 mechanical lines, and the PDS build shows that DOS is
 unchanged. The compiler engineer notes that this is a rule of the old compiler, not of the machine, so
-`CLAUDE.md` working rule 8 does not apply, and that a QB64Rust change is a separate QB64Rust question. The test
+`AGENTS.md` working rule 8 does not apply, and that a QB64Rust change is a separate QB64Rust question. The test
 engineer asks for the 15 sessions with the PDS build after the change. **Recommended: (a).**
 **User (2026-11-08): (a).** Done in the strategic game and in both `TICK`s (`docs\devnotes.md`, change 24).
 The tactical game's 29 lines followed with its PDS build (`docs\devnotes.md`, item 28).
@@ -480,7 +480,7 @@ it until the three fixes are in, in case DOS must settle what the old code did, 
 ## 7. The plan
 
 Each step ends with a review of its changes, the user staging them, and one commit. Claude never stages
-(`CLAUDE.md` rule 1). From step 8 on, each step also runs the port's `tests\play.py check`, and any screen that
+(`AGENTS.md` rule 1). From step 8 on, each step also runs the port's `tests\play.py check`, and any screen that
 changes is either a mistake or is named in the commit message.
 
 0. **The two measurements that decide D1** (the pragmatic engineer's review, 2026-11-07). Before anything is
@@ -509,7 +509,7 @@ changes is either a mistake or is named in the commit message.
    - A QB64 program that starts another by `SHELL _HIDE`, run on a hidden desktop on the host: that no window
      shows on the user's desktop, that the child sees the variables set with `ENVIRON`, that the child's window
      comes to the front in normal play, and when libqb reads `QB64_SCREEN_STATE` (section 4). This is the check
-     that `CLAUDE.md` working rule 6 asks for before any script with a `SHELL` runs on the host.
+     that `AGENTS.md` working rule 6 asks for before any script with a `SHELL` runs on the host.
    - The fonts: a `SCREEN 12`, a `SCREEN 9` and a `SCREEN 0` screen of text, from DOSBox-X and from QB64, to
      settle how `dosshot.py` compares them (section 5).
    A result that QB64Rust has not recorded before becomes a program in QB64Rust's `verification\`.
@@ -700,7 +700,7 @@ and 15 sessions to get through two modes. Step 8 is about a session. What costs 
   is held to the sessions only up to the first `RND`, and to the QB64pe build after it.
 - **Other arithmetic may differ.** The game computes casualties, money and cohesion in SINGLE, with `INT`,
   `CINT` and the rounding of assignment to INTEGER. PDS 7.1 runs SINGLE on the x87 or its emulator; QB64 compiles
-  C++. A result that rounds the other way changes a saved game. `CLAUDE.md` working rule 8 says not to build
+  C++. A result that rounds the other way changes a saved game. `AGENTS.md` working rule 8 says not to build
   QB64Rust to match the machine bit for bit. So each such difference is found with QB64Rust's `--trace-values`,
   written down with its line, and the session keeps a note of it.
 - **Trace mode shifts the timing a little.** The hooks add a few instructions at each wait. A key that came near

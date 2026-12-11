@@ -236,7 +236,7 @@ not one of `cmd.exe`'s own (such as `copy`) is started directly with `ShellExecu
   `SHELL` opens a `cmd.exe` console for the length of the battle. It does not: `napoleon.exe` is not a command
   of `cmd.exe`, so libqb starts it directly. D5 goes back to the user (below).
 - **A plain `SHELL "napoleon.exe"` is safe on the host under a script.** The child inherits the hidden desktop,
-  and no console opens. That is the check `CLAUDE.md` working rule 6 asks for. Only the `copy` of `NWS.HIS` goes
+  and no console opens. That is the check `AGENTS.md` working rule 6 asks for. Only the `copy` of `NWS.HIS` goes
   through `cmd.exe`, and `scriptshell` does it in BASIC under a script (row 8).
 - **The screen tool's variables** (QB64Rust's `tools\screen\screen_state.cpp`): `QB64_SCREEN_KEYS` is read
   once, when the program starts. `QB64_SCREEN_STATE` is read each time a state is written, at a `state` step and
@@ -416,7 +416,7 @@ What it showed:
   timed `state` steps during the battle went to the battle's file. Under a script its keys wait at a `prompt`
   then, and it takes no state.
 - **Do not trace the game with a `$CONSOLE` build on the host.** With `$CONSOLE`, libqb runs `SHELL` through
-  `cmd.exe`, which is what working rule 6 of QB64Rust's `CLAUDE.md` keeps off the host. A trace that appends
+  `cmd.exe`, which is what working rule 6 of QB64Rust's `AGENTS.md` keeps off the host. A trace that appends
   to a file needs no console.
 
 **The tactical window comes to the front in the game itself** (QB64Rust build, one run on the user's own

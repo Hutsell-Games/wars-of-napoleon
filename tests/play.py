@@ -48,7 +48,7 @@ bridge and tactical hold the runs to the DOSBox-X recordings, through tests/doss
 known differences of tests/known-differences.txt. A difference that the list explains counts as
 equal; a known difference that a run no longer meets is reported, so that the list stays true.
 
-How a run is kept safe on the host (CLAUDE.md of QB64Rust, working rule 6): the window goes on
+How a run is kept safe on the host (AGENTS.md of QB64Rust, working rule 6): the window goes on
 a desktop of its own that is never shown (press_any_key.py --hidden-desktop). The run's folder
 holds no DOS program, so the game's SHELLs of ARCH2.EXE, VIC.EXE and RRS.EXE do not run; under
 a script the copy of the history file is done in BASIC (SCRIPT.BM). A battle that a script
